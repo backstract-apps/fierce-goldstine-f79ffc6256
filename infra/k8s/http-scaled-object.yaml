@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: fierce-goldstine-f79ffc6256-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-3d4f41-coll-a9a905491ac247a490466abc074cfca3/ # e.g. /infallible-naveen-... fierce-goldstine-f79ffc6256/
+  scaleTargetRef:
+    name: fierce-goldstine-f79ffc6256-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: fierce-goldstine-f79ffc6256-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
